@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h2>Acesso ao Aluno</h2>
+                <p>Preencha os dados para iniciar a prova</p>
+            </div>
+            <form onsubmit="iniciarProva(event)">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="aluno-nome" required placeholder="Digite seu nome">
+                </div>
+                <div class="input-group">
+                    <label>E-mail Educacional</label>
+                    <input type="email" id="aluno-email" required placeholder="seu@email.edu.br">
+                </div>
+                <div class="input-group">
+                    <label>Link da Prova</label>
+                    <input type="text" id="prova-link" required placeholder="Cole o link aqui">
+                </div>
+                <button type="submit" class="btn-start">Iniciar Avaliação</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="exam-screen" style="display: none;">
+        <header class="main-header">
+            <div class="logo">SISTEMA EDU</div>
+            <div class="test-info">Avaliação de Desempenho 2026</div>
+            <div class="user-info">
+                Aluno: <span id="display-nome"></span> | 
+                <a href="#" onclick="location.reload()" class="logout-link">Sair</a>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <aside class="sidebar">
+                <div class="timer">Tempo: <strong id="clock">02:00:00</strong></div>
+                <div class="summary">
+                    <p id="stat-answered">0 Respondidas</p>
+                    <p id="stat-pending">0 Pendentes</p>
+                </div>
+                <div id="question-grid" class="question-grid"></div>
+            </aside>
+
+            <main class="content">
+                <div id="question-header" class="question-header"></div>
+                <div class="question-body">
+                    <p id="question-text" class="description"></p>
+                    <div id="options-container" class="options"></div>
+                    <div class="actions">
+                        <button class="btn-clear" onclick="limparSelecao()">Apagar resposta</button>
+                        <button id="next-btn" class="btn-next" onclick="proximaQuestao()">Salvar e Próxima</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="result-screen" style="display: none;" class="auth-container">
+        <div class="auth-box" style="text-align: center;">
+            <div class="auth-header">
+                <h2 style="color: #28a745;">Prova Enviada!</h2>
+            </div>
+            <div style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                <p>Aluno: <strong id="res-nome"></strong></p>
+                <div style="font-size: 2.5em; font-weight: bold; color: #004a8d; margin: 15px 0;">
+                    <span id="res-acertos">0</span> / <span id="res-total">0</span>
+                </div>
+                <p id="res-percentual" style="font-weight: bold; color: #666;"></p>
+            </div>
+            <button onclick="location.reload()" class="btn-start" style="background-color: #666;">Voltar ao Início</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
